@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BAILE 3D — Batalha ao Vivo</title>
+<title>BAILE DO BAGUAL — Batalha ao Vivo</title>
 <style>
   :root{
     --neon1:#ff2bd6; --neon2:#19f0ff; --neon3:#ffe14a; --neon4:#7cff4f;
@@ -91,7 +91,7 @@
     background:radial-gradient(ellipse at center,rgba(40,8,80,.92),rgba(0,0,0,.96))}
   #start.gone{display:none}
   .startCard{text-align:center;max-width:520px;padding:30px}
-  .startCard h1{font-size:64px;margin:0;font-weight:900;letter-spacing:4px;
+  .startCard h1{font-size:54px;margin:0;font-weight:900;letter-spacing:4px;
     text-shadow:0 0 18px #ff2bd6,0 0 40px #ff2bd6}
   .startCard h1 span{color:#19f0ff;text-shadow:0 0 18px #19f0ff,0 0 40px #19f0ff}
   .startCard p{color:#cfc8ea;margin:8px 0 22px}
@@ -122,7 +122,7 @@
 <div id="ui">
   <!-- PALCO / TELÃO -->
   <div class="panel" id="pLeft">
-    <h2>BAILE <b>DO</b><span class="live">● BAGUAL</span></h2>
+    <h2>BAILE DO <b>BAGUAL</b><span class="live">● LIVE</span></h2>
     <div class="row">
       <label style="flex:3;margin:0">Seu nome<input type="text" id="inName" maxlength="16"></label>
       <label style="flex:1;margin:0">Cor<br><input type="color" id="inColor"></label>
@@ -200,7 +200,7 @@
 
 <div id="start">
   <div class="startCard">
-    <h1>BAILE <span>3D</span></h1>
+    <h1>BAILE DO <span>BAGUAL</span></h1>
     <p>Palco • Telão gigante • Pista neon • Multiplayer • Mesa de som</p>
     <button id="btnStart">ENTRAR NO BAILE 🎉</button>
     <div class="keys">
@@ -414,14 +414,14 @@ function makeSign(text, w, h, color){
   const g = c.getContext('2d');
   g.font = '900 110px "Segoe UI", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.shadowColor = color; g.shadowBlur = 30; g.fillStyle = color;
-  g.fillText(text, 512, 84); g.shadowBlur = 10; g.fillStyle = '#fff'; g.fillText(text, 512, 84);
+  g.fillText(text, 512, 84, 990); g.shadowBlur = 10; g.fillStyle = '#fff'; g.fillText(text, 512, 84, 990);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
   m.color.setScalar(1.6);
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
   return mesh;
 }
-const sign = makeSign('BATALHA AO VIVO', 15, 2.35, '#ff2bd6');
+const sign = makeSign('TROPA DO BAGUAL', 15, 2.35, '#ff2bd6');
 sign.position.set(0, 14.6, -15.6); scene.add(sign);
 
 /* =====================================================================
@@ -1227,7 +1227,7 @@ function drawIdleScreen(t){
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.font = '900 128px "Segoe UI", sans-serif';
   g.shadowColor = '#ff2bd6'; g.shadowBlur = 35 + M.pulse * 25; g.fillStyle = '#fff';
-  g.fillText('BAILE 3D', 512, 200);
+  g.fillText('BAILE DO BAGUAL', 512, 200, 960);
   g.font = '800 44px "Segoe UI", sans-serif'; g.shadowColor = '#19f0ff'; g.shadowBlur = 20;
   g.fillText('● AO VIVO • BATALHA', 512, 290);
   g.shadowBlur = 0; g.font = '500 24px "Segoe UI", sans-serif'; g.fillStyle = 'rgba(255,255,255,.75)';
